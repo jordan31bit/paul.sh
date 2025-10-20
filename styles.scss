@@ -1,0 +1,96 @@
+@font-face {
+    font-family: '3270Font';
+    src: url('3270NerdFont-Regular.ttf');
+}
+
+$font:'3270Font';
+$backgroundColor: black;
+$fontColor: white;
+$resumeFontSize: 14px;
+$bodyFontSize: 20px;
+$hideSection: visible;
+
+body {
+    background-color: $backgroundColor;
+    font-family:$font;
+    font-size: $bodyFontSize;
+    color: $fontColor;
+}
+
+/* Hide text by changing text color to BG color */
+@keyframes fadeIn {
+    from {color: rgba($color: #c9791e, $alpha: 0.0)}
+    to {color: rgba($color: #c9791e, $alpha: 1.0)};
+}
+
+#titleBlink {
+    animation-name:  fadeIn;
+    animation-duration: 3.4s;
+    animation-delay: 1ms;
+    animation-iteration-count: 1;
+    color: rgba($color: #c9791e, $alpha: 1.0);
+}
+
+
+/* Nav content */
+nav ul {
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    list-style: none;
+
+    padding: 1em;
+}
+
+nav ul li a {
+    color:white;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+nav ul li a::after {
+    $hideSection: hidden;
+}
+
+/* Content of page */
+section a {
+    text-decoration: underline;
+    color: wheat;
+}
+
+@keyframes growOnHover {
+    from {font-size: $resumeFontSize;}
+    to {font-size: x-large;}
+}
+section a:hover {
+    animation-name: growOnHover;
+    animation-duration: 5s;
+    line-height: 0%;  
+}
+
+.title {
+    color:lightgreen;
+    font-size: 1.5em;
+    margin: 0;
+    padding: 5;
+}
+section {
+    font-size: $resumeFontSize;
+    padding-bottom: 0;
+    display: block;
+    justify-content: center;
+    
+    padding-left: 10%;
+    padding-right: 10%;
+    padding-top: 5%;
+    justify-content: left;
+    
+    visibility: $hideSection;
+
+}
